@@ -1,0 +1,17 @@
+name: Build DLL
+on:
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install MinGW
+        run: sudo apt-get update && sudo apt-get install -y mingw-w64
+      - name: Compile x64 DLL
+        run: x86_64-w64-mingw32-gcc -shared -O2 dllmain.c -o Steamoverlay64.dll
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-x64-dll
+          path: Steamoverlay64.dll
+          
